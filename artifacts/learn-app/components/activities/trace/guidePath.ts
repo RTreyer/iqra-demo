@@ -108,3 +108,36 @@ function resample(points: Point[], step: number): Point[] {
   if (out[out.length - 1] !== last) out.push(last);
   return out;
 }
+
+/**
+ * The centre line stops short of the letter's tips (thinning eats its ends): each end of
+ * `line` goes on in its own direction while it stays on the letter, at most `reach` of the pad,
+ * so the hand writes the whole letter.
+ */
+export function extendEnds(line: Point[], guide: GuideMask, pad: number, reach = 0.08): Point[] {
+  if (line.length < 2) return line;
+  const { grid, cells } = guide;
+  const onLetter = (p: Point) => {
+    const r = Math.floor((p.y / pad) * grid);
+    const c = Math.floor((p.x / pad) * grid);
+    return r >= 0 && c >= 0 && r < grid && c < grid && cells[r * grid + c] === 1;
+  };
+  const grow = (end: Point, before: Point): Point[] => {
+    const length = Math.hypot(end.x - before.x, end.y - before.y);
+    if (length === 0) return [];
+    const dx = (end.x - before.x) / length;
+    const dy = (end.y - before.y) / length;
+    const added: Point[] = [];
+    for (let d = 2; d <= reach * pad; d += 2) {
+      const p = { x: end.x + dx * d, y: end.y + dy * d };
+      if (!onLetter(p)) break;
+      added.push(p);
+    }
+    return added;
+  };
+  // The direction over a few points, not the last tiny step.
+  const k = Math.min(4, line.length - 1);
+  const head = grow(line[0], line[k]).reverse();
+  const tail = grow(line[line.length - 1], line[line.length - 1 - k]);
+  return [...head, ...line, ...tail];
+}

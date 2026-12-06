@@ -24,7 +24,7 @@ import { useLatest } from "./shared/useLatest";
 import { ADVANCE_MS, PROMPT_DELAY_MS } from "./shared/useQuiz";
 import { withAttemptReset } from "./shared/withAttemptReset";
 import { CONTROLS_FALLBACK, PAD_FALLBACK, PAD_GAP, PAD_MAX, trace, webPad } from "./trace/styles";
-import { densify, guidePath, smoothPath } from "./trace/guidePath";
+import { densify, extendEnds, guidePath, smoothPath } from "./trace/guidePath";
 import { addPoint, scaleStroke, startStroke, type DrawnStroke } from "./trace/path";
 import { decodeMask, validateOnGuide, validateTracing } from "./trace/validate";
 import { TRACE_GRID, traceGuides } from "@/content/generated/traceGuides";
@@ -139,7 +139,11 @@ function Trace({ lesson, color, onComplete }: ActivityProps<"trace">) {
               ),
             )
           : shape
-            ? smoothPath(guidePath(decodeMask(shape.mask, TRACE_GRID), padSize))
+            ? extendEnds(
+                smoothPath(guidePath(decodeMask(shape.mask, TRACE_GRID), padSize)),
+                decodeMask(shape.mask, TRACE_GRID),
+                padSize,
+              )
             : null,
       draw: (points, final) => {
         if (points.length === 0) return;
