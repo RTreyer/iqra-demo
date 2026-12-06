@@ -29,19 +29,14 @@ const NOT_SHOWN: readonly { icon: IconName; title: string; text: string }[] = [
     text: "After the first visit the whole app is on the phone, no internet needed.",
   },
   {
-    icon: "picture",
+    icon: "heart",
     title: "Hudhud’s story",
     text: "A hoopoe looks for his friend and must learn to read her note. Each lesson moves the story on.",
   },
   {
-    icon: "replay",
-    title: "Mistakes come back",
-    text: "A daily review brings back what a child got wrong, later what it knows.",
-  },
-  {
-    icon: "heart",
-    title: "One phone, several children",
-    text: "Each child has a profile. Parents see progress per subject behind a PIN.",
+    icon: "picture",
+    title: "Sticker album",
+    text: "Every 12 stars a sticker from Yemen, always earned, never by chance, and nothing expires.",
   },
 ];
 

@@ -9,6 +9,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { VoiceHintBanner } from "@/components/VoiceHintBanner";
+import { TourOverlay } from "@/components/tour/TourOverlay";
 import { ProgressProvider } from "@/context/ProgressContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ProfilesProvider } from "@/context/ProfilesContext";
@@ -30,6 +31,7 @@ function RootLayoutNav() {
     <>
       <Stack screenOptions={{ headerShown: false, animation: "slide_from_right" }} />
       {visible && <VoiceHintBanner onDismiss={dismiss} />}
+      <TourOverlay />
     </>
   );
 }

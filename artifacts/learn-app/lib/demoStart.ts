@@ -11,10 +11,19 @@ import { SETTINGS_KEY } from "@/context/SettingsContext";
 import { VOICE_HINT_KEY } from "@/hooks/useVoiceHint";
 import { RELOADED_KEY } from "@/lib/serviceWorker";
 
+const ARABIC_UNITS = ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8"];
+const MATH_UNITS = ["math-u1", "math-u2", "math-u3", "math-u4", "math-u5"];
+
 /** What a fresh demo phone has: English menus, voice off, the story counted as told. */
 export const DEMO_START: Readonly<Record<string, string>> = {
   [LANGUAGE_KEY]: "en",
-  [SETTINGS_KEY]: JSON.stringify({ sound: false, haptics: true, introSeen: true }),
+  // Every part of Hudhud's story counts as told, so no screen opens a chapter on its own.
+  [SETTINGS_KEY]: JSON.stringify({
+    sound: false,
+    haptics: true,
+    introSeen: true,
+    chaptersSeen: ["arabic", "math", "end", ...ARABIC_UNITS, ...MATH_UNITS],
+  }),
   [VOICE_HINT_KEY]: "1",
 };
 

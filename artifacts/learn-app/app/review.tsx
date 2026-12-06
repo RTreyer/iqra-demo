@@ -3,6 +3,7 @@
  * and records only the first answer of every item.
  */
 
+import { useLocalSearchParams } from "expo-router";
 import React, { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 
@@ -16,6 +17,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useProgress } from "@/context/ProgressContext";
 import { useScreenPadding } from "@/hooks/useScreenPadding";
 import { itemsLabel } from "@/lib/labels";
+import { firstParam } from "@/lib/params";
 import { routes } from "@/lib/routes";
 import { allItems, type ReviewItem } from "@/lib/reviewItems";
 import { colors, touchTarget } from "@/theme/tokens";
@@ -94,8 +96,15 @@ function ReviewSession({ initialIds }: { initialIds: string[] }) {
   );
 }
 
+/** One day, for the tour's "next day" (app/review.tsx on the demo tour). */
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 export default function ReviewScreen() {
   const { getDueItemIds, hydrated, loadSettled } = useProgress();
+  // On the demo tour this screen shows the next day: what the visitor just answered is due.
+  const onTour =
+    firstParam(useLocalSearchParams<{ tour?: string | string[] }>().tour) !== undefined;
+  const [now] = useState(() => (onTour ? new Date(Date.now() + DAY_MS) : new Date()));
   const pad = useScreenPadding();
   const { language } = useLanguage();
 
@@ -117,7 +126,7 @@ export default function ReviewScreen() {
         keyboardShouldPersistTaps="handled"
       >
         {/* Wait for stored progress; a load that failed for good still ends in the session (from memory). */}
-        {hydrated || loadSettled ? <ReviewSession initialIds={getDueItemIds(new Date())} /> : null}
+        {hydrated || loadSettled ? <ReviewSession initialIds={getDueItemIds(now)} /> : null}
       </ScrollView>
     </ScreenBackground>
   );

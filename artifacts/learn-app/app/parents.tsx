@@ -6,7 +6,7 @@
  */
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import React, { useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
@@ -28,6 +28,7 @@ import { useScreenPadding } from "@/hooks/useScreenPadding";
 import { VOICE_HINT_KEY } from "@/hooks/useVoiceHint";
 import { useVoiceState, type VoiceState } from "@/hooks/useVoiceState";
 import { speak } from "@/lib/speech";
+import { firstParam } from "@/lib/params";
 import { routes } from "@/lib/routes";
 import { lastLesson, subjectActivity } from "@/lib/subjectActivity";
 import { STICKERS, stickersEarned } from "@/lib/stickers";
@@ -130,7 +131,10 @@ function VoiceCard() {
 }
 
 export default function ParentsScreen() {
-  const [open, setOpen] = useState(false);
+  // On the demo tour the corner is shown open: the visitor sees it, the PIN is not the point.
+  const onTour =
+    firstParam(useLocalSearchParams<{ tour?: string | string[] }>().tour) !== undefined;
+  const [open, setOpen] = useState(onTour);
   const { t, digits, language } = useLanguage();
   const { settings, update } = useSettings();
   const { progress } = useProgress();

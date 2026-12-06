@@ -85,7 +85,8 @@ type Props = {
 };
 
 export function LessonView({ lessonId, tourStep }: Props) {
-  const tour = tourStep === undefined ? undefined : TOUR[tourStep];
+  const tourStop = tourStep === undefined ? undefined : TOUR[tourStep];
+  const tour = tourStop?.kind === "lesson" ? tourStop : undefined;
   const tourBarHeight = useTourBarHeight();
   const { progress, completeLesson, recordRoundResult, getLessonProgress } = useProgress();
   const today = useMemo(() => lessonsToday(progress), [progress]);

@@ -15,7 +15,7 @@ import { VoiceSwitch } from "@/components/tour/TourBar";
 import { Hudhud } from "@/components/world/Hudhud";
 import { Icon } from "@/components/world/Icon";
 import { Skyline } from "@/components/world/Skyline";
-import { TOUR_STEPS, tourHref } from "@/content/tour";
+import { TOUR_STEPS, TOUR_TASKS, tourHref } from "@/content/tour";
 import { useScreenPadding } from "@/hooks/useScreenPadding";
 import * as haptics from "@/lib/haptics";
 import { shadow, touchTarget, yemen } from "@/theme/tokens";
@@ -43,9 +43,12 @@ export default function TourStart() {
         </Text>
 
         <View style={styles.facts}>
-          <Fact icon="hand" text={`${TOUR_STEPS} tasks a child does, about 2 minutes`} />
+          <Fact
+            icon="hand"
+            text={`${TOUR_TASKS} tasks a child does, and how the app works around them`}
+          />
+          <Fact icon="play" text={`${TOUR_STEPS} short stops, about 3 minutes`} />
           <Fact icon="speakerOff" text="The voice is off: Hudhud’s words are shown in English" />
-          <Fact icon="book" text="Arabic stays Arabic, with its meaning below" />
         </View>
 
         <Pressable
@@ -71,7 +74,7 @@ export default function TourStart() {
   );
 }
 
-function Fact({ icon, text }: { icon: "hand" | "book" | "speakerOff"; text: string }) {
+function Fact({ icon, text }: { icon: "hand" | "play" | "speakerOff"; text: string }) {
   return (
     <View style={styles.fact}>
       <View style={styles.factIcon}>

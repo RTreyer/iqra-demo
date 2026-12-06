@@ -1,5 +1,12 @@
 import { getLesson } from "@/content";
-import { TOUR, TOUR_STEPS, shortLesson, tourHref, tourLessonStop } from "@/content/tour";
+import {
+  TOUR,
+  TOUR_STEPS,
+  shortLesson,
+  tourHref,
+  tourLessonStop,
+  tourStepOf,
+} from "@/content/tour";
 import type { Lesson } from "@/content/types";
 import { DEMO_START, startDemoFresh } from "@/lib/demoStart";
 
@@ -41,12 +48,13 @@ function memoryStorage(entries: Record<string, string>): Storage {
 describe("demo tour", () => {
   it("plays lessons that exist, each of another type, none that needs hearing", () => {
     const types = new Set<string>();
-    for (const stop of TOUR) {
+    const lessons = TOUR.filter((stop) => stop.kind === "lesson");
+    for (const stop of lessons) {
       const found = getLesson(stop.lessonId);
       expect(found).not.toBeNull();
       types.add(found!.lesson.type);
     }
-    expect(types.size).toBe(TOUR.length);
+    expect(types.size).toBe(lessons.length);
     for (const listening of [
       "listen_pick",
       "letter_pick",
@@ -60,6 +68,7 @@ describe("demo tour", () => {
 
   it("keeps each stop short without changing the lesson in the app", () => {
     for (const stop of TOUR) {
+      if (stop.kind !== "lesson") continue;
       const lesson = getLesson(stop.lessonId)!.lesson;
       const before = rounds(lesson);
       const short = shortLesson(lesson, stop.keep);
@@ -70,12 +79,16 @@ describe("demo tour", () => {
     }
   });
 
-  it("leads through every stop to the end", () => {
-    expect(tourHref(0)).toBe("/tour/1");
+  it("leads through every stop to the end, screens with ?tour=<step>", () => {
+    expect(tourHref(0)).toBe("/home?tour=1");
+    expect(tourHref(2)).toBe("/tour/3");
     expect(tourHref(TOUR_STEPS)).toBe("/tour/end");
-    expect(tourLessonStop(1)?.index).toBe(0);
-    expect(tourLessonStop(0)).toBeNull();
+    expect(tourLessonStop(3)?.index).toBe(2);
+    expect(tourLessonStop(1)).toBeNull();
     expect(tourLessonStop(TOUR_STEPS + 1)).toBeNull();
+    expect(tourStepOf("1")).toBe(0);
+    expect(tourStepOf(undefined)).toBeNull();
+    expect(tourStepOf(String(TOUR_STEPS + 1))).toBeNull();
   });
 
   it("starts every visit from scratch, in English with the voice off", () => {
