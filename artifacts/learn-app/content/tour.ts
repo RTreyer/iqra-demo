@@ -60,7 +60,7 @@ export const TOUR: readonly TourStop[] = [
     lessonId: "u2-4",
     keep: 1,
     label: "Trace the letter",
-    why: "A hand shows it once. Then write it with your finger: the app checks the shape.",
+    why: "A hand shows how on another letter. Then trace م with your finger: the app checks the shape.",
     example: true,
   },
   {
