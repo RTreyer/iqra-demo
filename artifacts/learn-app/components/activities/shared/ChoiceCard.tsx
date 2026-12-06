@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Gloss } from "@/components/Gloss";
+import { useLanguage } from "@/context/LanguageContext";
 import { Picture } from "@/components/pictures/Picture";
 import { Animated, StyleSheet, Text } from "react-native";
 import { Pressable } from "@/components/demo/DemoPressable";
@@ -75,10 +76,26 @@ export function ChoiceCard({
         >
           {word}
         </Text>
-        {variant === "number" ? null : <Gloss text={word} />}
+        {variant === "number" ? <DigitGloss word={word} /> : <Gloss text={word} />}
         {icon ? <Text style={iconStyles[variant]}>{icon}</Text> : null}
       </Pressable>
     </Animated.View>
+  );
+}
+
+/**
+ * In the English explanation mode a number card also shows its digits the Western way, small
+ * below (٣ → 3): adults who do not read Arabic know the number, the child keeps the book's digits.
+ */
+function DigitGloss({ word }: { word: string }) {
+  const { language } = useLanguage();
+  if (language !== "en") return null;
+  const western = word.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+  if (western === word) return null;
+  return (
+    <Text testID="digit-gloss" style={styles.digitGloss}>
+      {western}
+    </Text>
   );
 }
 
@@ -108,6 +125,7 @@ const styles = StyleSheet.create({
   // A syllable alone on a picture card (listen and pick): large, so its vowel mark reads.
   textOnly: { fontSize: 40, fontWeight: "900", lineHeight: 66 },
   syllable: { fontSize: 48, fontWeight: "900", lineHeight: 80 },
+  digitGloss: { fontSize: 13, fontWeight: "700", color: "#7D6A52", marginTop: -2 },
 });
 
 const iconStyles = StyleSheet.create({
