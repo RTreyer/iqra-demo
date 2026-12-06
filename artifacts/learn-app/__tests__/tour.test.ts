@@ -1,4 +1,4 @@
-import { getLesson } from "@/content";
+import { getLesson, getUnit } from "@/content";
 import {
   TOUR,
   TOUR_STEPS,
@@ -77,6 +77,12 @@ describe("demo tour", () => {
       expect(rounds(lesson)).toBe(before);
       expect(short.id).toBe(lesson.id);
     }
+  });
+
+  it("shows screens that exist", () => {
+    for (const stop of TOUR)
+      if (stop.kind === "screen" && stop.path.startsWith("/unit/"))
+        expect(getUnit(stop.path.slice("/unit/".length))).toBeTruthy();
   });
 
   it("leads through every stop to the end, screens with ?tour=<step>", () => {

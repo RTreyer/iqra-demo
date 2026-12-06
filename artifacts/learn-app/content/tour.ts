@@ -44,7 +44,7 @@ export const TOUR: readonly TourStop[] = [
   },
   {
     kind: "screen",
-    path: "/unit/u2",
+    path: "/unit/a2",
     label: "The learning path",
     why: "Each unit of the school book is a path. Hudhud waits at the next lesson; nothing is locked.",
   },

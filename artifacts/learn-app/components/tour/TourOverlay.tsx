@@ -15,7 +15,7 @@ import { useScreenPadding } from "@/hooks/useScreenPadding";
 import * as haptics from "@/lib/haptics";
 import { firstParam } from "@/lib/params";
 import { stopSpeaking } from "@/lib/speech";
-import { shadow, touchTarget, yemen } from "@/theme/tokens";
+import { shadow, yemen } from "@/theme/tokens";
 
 export function TourOverlay() {
   const pad = useScreenPadding();
@@ -28,7 +28,7 @@ export function TourOverlay() {
     <View style={StyleSheet.absoluteFill} pointerEvents="box-none" testID="tour-overlay">
       {/* Holds every tap: the screen is only shown. */}
       <View style={StyleSheet.absoluteFill} pointerEvents="auto" />
-      <View style={[styles.card, { marginBottom: pad.bottom }]}>
+      <View style={[styles.card, { bottom: 10 + Math.max(0, pad.bottom - 34) }]}>
         <View
           style={styles.dots}
           accessible
@@ -41,30 +41,31 @@ export function TourOverlay() {
             />
           ))}
         </View>
-        <Text style={styles.label}>
-          <Text style={styles.count}>
-            {step + 1}/{TOUR_STEPS}
-            {"  "}
+        <View style={styles.row}>
+          <Text style={styles.label}>
+            <Text style={styles.count}>
+              {step + 1}/{TOUR_STEPS}
+              {"  "}
+            </Text>
+            {stop.label}
           </Text>
-          {stop.label}
-        </Text>
+          <Pressable
+            testID="tour-next"
+            accessibilityRole="button"
+            accessibilityLabel={next ? `Next: ${next.label}` : "Finish the tour"}
+            hitSlop={6}
+            onPress={() => {
+              haptics.tap();
+              stopSpeaking();
+              router.replace(tourHref(step + 1));
+            }}
+            style={({ pressed }) => [styles.next, pressed && styles.pressed]}
+          >
+            <Text style={styles.nextText}>{next ? "Next" : "Finish"}</Text>
+            <Icon name="play" size={18} color="#FFFFFF" />
+          </Pressable>
+        </View>
         <Text style={styles.why}>{stop.why}</Text>
-        <Pressable
-          testID="tour-next"
-          accessibilityRole="button"
-          accessibilityLabel={next ? `Next: ${next.label}` : "Finish the tour"}
-          onPress={() => {
-            haptics.tap();
-            stopSpeaking();
-            router.replace(tourHref(step + 1));
-          }}
-          style={({ pressed }) => [styles.next, pressed && styles.pressed]}
-        >
-          <Text style={styles.nextText} numberOfLines={1}>
-            {next ? `Next: ${next.label}` : "Finish the tour"}
-          </Text>
-          <Icon name="play" size={22} color="#FFFFFF" />
-        </Pressable>
       </View>
     </View>
   );
@@ -76,8 +77,8 @@ const styles = StyleSheet.create({
     left: 12,
     right: 12,
     bottom: 12,
-    padding: 14,
-    paddingTop: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
     borderRadius: 20,
     backgroundColor: "#FFFFFF",
     gap: 4,
@@ -89,20 +90,19 @@ const styles = StyleSheet.create({
   dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: yemen.paneEmpty },
   dotDone: { backgroundColor: yemen.green },
   dotNow: { width: 18, backgroundColor: yemen.clay },
-  label: { fontSize: 17, fontWeight: "900", color: yemen.ink },
+  row: { flexDirection: "row", alignItems: "center", gap: 10 },
+  label: { flex: 1, fontSize: 16, fontWeight: "900", color: yemen.ink },
   count: { color: yemen.clay },
-  why: { fontSize: 14, lineHeight: 20, color: yemen.inkSoft },
+  why: { fontSize: 13.5, lineHeight: 19, color: yemen.inkSoft },
   next: {
-    marginTop: 8,
-    minHeight: touchTarget,
-    borderRadius: 24,
+    minHeight: 40,
+    borderRadius: 20,
     backgroundColor: yemen.clay,
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
+    gap: 6,
     paddingHorizontal: 16,
   },
-  nextText: { fontSize: 16, fontWeight: "900", color: "#FFFFFF", flexShrink: 1 },
+  nextText: { fontSize: 15, fontWeight: "900", color: "#FFFFFF" },
   pressed: { opacity: 0.8 },
 });
