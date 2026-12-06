@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { Gloss } from "@/components/Gloss";
 import { Picture } from "@/components/pictures/Picture";
 import { StyleSheet, Text, View } from "react-native";
@@ -11,6 +11,7 @@ import { PRAISE } from "./shared/strings";
 import { DoneButton } from "./shared/DoneButton";
 import { act } from "./shared/styles";
 import { useOnce } from "./shared/useOnce";
+import { noneInPlace } from "./shared/shuffle";
 import { useShuffled } from "./shared/useShuffled";
 import { withAttemptReset } from "./shared/withAttemptReset";
 import type { ActivityProps } from "./types";
@@ -31,7 +32,12 @@ const SPLIT = " / ";
 
 /** What the voice says for a card: a split word syllable by syllable, with a pause between. */
 const spokenCard = (word: string) =>
-  word.includes(SPLIT) ? word.split(SPLIT).map((s) => s.replace(/ـ/g, "")).join("، ") : word;
+  word.includes(SPLIT)
+    ? word
+        .split(SPLIT)
+        .map((s) => s.replace(/ـ/g, ""))
+        .join("، ")
+    : word;
 
 /**
  * A card's text. A split word shows each syllable as its own chip, right to left as it is
@@ -57,8 +63,10 @@ function Matching({ lesson, color, attemptKey, onComplete }: ActivityProps<"matc
   const { pairs } = lesson;
   const { language } = useLanguage();
   const [state, setState] = useState<State>(INITIAL);
-  // Shuffle the right column per attempt; only the order array is used.
-  const right = useShuffled(pairs, 0, attemptKey, "match");
+  // Shuffle the right column per attempt; only the order array is used. No card may sit beside
+  // its partner: with three pairs a plain shuffle often left the answers in a row.
+  const shuffled = useShuffled(pairs, 0, attemptKey, "match");
+  const rightOrder = useMemo(() => noneInPlace(shuffled.order), [shuffled.order]);
 
   const handleLeft = useCallback(
     (i: number) => {
@@ -152,7 +160,7 @@ function Matching({ lesson, color, attemptKey, onComplete }: ActivityProps<"matc
           ))}
         </View>
         <View style={styles.column}>
-          {right.order.map((pairIdx) => (
+          {rightOrder.map((pairIdx) => (
             <Pressable
               key={pairIdx}
               testID={`match-right-${pairIdx}`}

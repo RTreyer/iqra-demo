@@ -46,3 +46,18 @@ export function shuffleWithSeed<T>(
 export function seedFor(attemptKey: string, roundIndex: number | string): number {
   return hashString(`${attemptKey}:${roundIndex}`);
 }
+
+/**
+ * The same order with no item left in its own place (a pair beside its partner gives the answer
+ * away): each item still in place swaps with its neighbour. Lists of fewer than two stay as they are.
+ */
+export function noneInPlace(order: readonly number[]): number[] {
+  const out = [...order];
+  if (out.length < 2) return out;
+  for (let i = 0; i < out.length; i++) {
+    if (out[i] !== i) continue;
+    const j = (i + 1) % out.length;
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}

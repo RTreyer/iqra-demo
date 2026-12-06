@@ -56,6 +56,9 @@ test("right column order is seeded by attemptKey", () => {
   expect(order("m:1")).toBe(order("m:1"));
   const keys = Array.from({ length: 8 }, (_, i) => order(`m:${i}`));
   expect(new Set(keys).size).toBeGreaterThan(1);
+  // No right card sits beside its own left card: that would give the answer away.
+  for (const key of keys)
+    key.split(",").forEach((id, row) => expect(id).not.toBe(`match-right-${row}`));
 });
 
 describe("grid direction follows the interface language", () => {

@@ -1,5 +1,10 @@
 import { renderHook } from "@testing-library/react-native";
-import { hashString, seedFor, shuffleWithSeed } from "@/components/activities/shared/shuffle";
+import {
+  hashString,
+  noneInPlace,
+  seedFor,
+  shuffleWithSeed,
+} from "@/components/activities/shared/shuffle";
 import { useShuffled } from "@/components/activities/shared/useShuffled";
 import type { Lesson } from "@/content/types";
 import { toArabicDigits } from "@/lib/arabicNumbers";
@@ -95,5 +100,24 @@ describe("toArabicDigits", () => {
     expect(toArabicDigits(0)).toBe("٠");
     expect(toArabicDigits(1234567890)).toBe("١٢٣٤٥٦٧٨٩٠");
     expect(toArabicDigits(-12)).toBe("-١٢");
+  });
+});
+
+describe("noneInPlace", () => {
+  it("moves every item out of its own place and keeps all items", () => {
+    for (const order of [
+      [0, 1, 2],
+      [0, 2, 1],
+      [2, 1, 0],
+      [1, 0, 2],
+      [0, 1, 2, 3],
+      [3, 1, 2, 0],
+    ]) {
+      const out = noneInPlace(order);
+      out.forEach((item, i) => expect(item).not.toBe(i));
+      expect([...out].sort()).toEqual([...order].sort());
+    }
+    expect(noneInPlace([1, 2, 0])).toEqual([1, 2, 0]);
+    expect(noneInPlace([0])).toEqual([0]);
   });
 });
