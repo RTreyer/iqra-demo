@@ -38,7 +38,7 @@ import { StoryGoal } from "@/components/world/StoryGoal";
 import { GOAL_LINES, finishLine, giftLine } from "@/content/story";
 import { goalKind, storyStep, type StoryStep } from "@/lib/storyProgress";
 import type { GoalKind } from "@/content/types";
-import { TOUR_BAR_HEIGHT, TourBar } from "@/components/tour/TourBar";
+import { TourBar, useTourBarHeight } from "@/components/tour/TourBar";
 import { ReservedHeight } from "@/hooks/useCompact";
 import { TOUR, shortLesson, tourHref } from "@/content/tour";
 
@@ -86,6 +86,7 @@ type Props = {
 
 export function LessonView({ lessonId, tourStep }: Props) {
   const tour = tourStep === undefined ? undefined : TOUR[tourStep];
+  const tourBarHeight = useTourBarHeight();
   const { progress, completeLesson, recordRoundResult, getLessonProgress } = useProgress();
   const today = useMemo(() => lessonsToday(progress), [progress]);
   const [sticker, setSticker] = useState<Sticker | null>(null);
@@ -236,7 +237,7 @@ export function LessonView({ lessonId, tourStep }: Props) {
   );
 
   return (
-    <ReservedHeight.Provider value={tour ? TOUR_BAR_HEIGHT : 0}>
+    <ReservedHeight.Provider value={tour ? tourBarHeight : 0}>
       <ScreenBackground
         subject={book.subject}
         style={[styles.screen, { paddingTop: pad.top, paddingBottom: pad.bottom + 16 }]}

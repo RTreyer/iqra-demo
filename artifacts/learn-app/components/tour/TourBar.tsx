@@ -6,7 +6,7 @@
 
 import { router } from "expo-router";
 import React from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 
 import { Icon } from "@/components/world/Icon";
 import { TOUR, TOUR_STEPS, tourHref } from "@/content/tour";
@@ -43,12 +43,48 @@ export function VoiceSwitch({ light = false }: { light?: boolean }) {
   );
 }
 
+/** Below this window height the bar is one slim line, without the explanation. */
+const SLIM_BELOW = 760;
+
 /** About how tall the bar is with its margin: the lesson below lays itself out for the rest. */
-export const TOUR_BAR_HEIGHT = 100;
+export function useTourBarHeight(): number {
+  return useWindowDimensions().height < SLIM_BELOW ? 52 : 100;
+}
 
 export function TourBar({ step }: { step: number }) {
+  const slim = useWindowDimensions().height < SLIM_BELOW;
   const stop = TOUR[step];
   if (!stop) return null;
+  const skip = (
+    <Pressable
+      testID="tour-skip"
+      accessibilityRole="button"
+      accessibilityLabel="Skip to the next stop"
+      hitSlop={6}
+      onPress={() => {
+        haptics.tap();
+        stopSpeaking();
+        router.replace(tourHref(step + 1));
+      }}
+      style={({ pressed }) => [styles.skip, pressed && styles.pressed]}
+    >
+      <Text style={styles.skipText}>Skip ›</Text>
+    </Pressable>
+  );
+  if (slim)
+    return (
+      <View style={[styles.bar, styles.top]} testID="tour-bar">
+        <Text style={[styles.label, styles.slimLabel]} numberOfLines={1}>
+          <Text style={styles.count}>
+            {step + 1}/{TOUR_STEPS}
+            {"  "}
+          </Text>
+          {stop.label}
+        </Text>
+        <VoiceSwitch />
+        {skip}
+      </View>
+    );
   return (
     <View style={styles.bar} testID="tour-bar">
       <View style={styles.top}>
@@ -65,20 +101,7 @@ export function TourBar({ step }: { step: number }) {
           ))}
         </View>
         <VoiceSwitch />
-        <Pressable
-          testID="tour-skip"
-          accessibilityRole="button"
-          accessibilityLabel="Skip to the next stop"
-          hitSlop={6}
-          onPress={() => {
-            haptics.tap();
-            stopSpeaking();
-            router.replace(tourHref(step + 1));
-          }}
-          style={({ pressed }) => [styles.skip, pressed && styles.pressed]}
-        >
-          <Text style={styles.skipText}>Skip ›</Text>
-        </Pressable>
+        {skip}
       </View>
       <Text style={styles.label} numberOfLines={1}>
         <Text style={styles.count}>
@@ -127,6 +150,7 @@ const styles = StyleSheet.create({
   skipText: { fontSize: 13, fontWeight: "800", color: yemen.clay },
   pressed: { opacity: 0.6 },
   label: { marginTop: 4, fontSize: 15, fontWeight: "800", color: yemen.ink },
+  slimLabel: { flex: 1, marginTop: 0 },
   count: { color: yemen.clay },
   why: { fontSize: 12.5, lineHeight: 17, color: yemen.inkSoft },
 });
