@@ -23,14 +23,6 @@
   to = "/404"
   status = 404
 
-# The demo: a visitor who opens the site lands on the guided tour (app/tour). The full app
-# is one tap away at its end; inside the app "/" stays its home (client-side navigation).
-[[redirects]]
-  from = "/"
-  to = "/tour"
-  status = 302
-  force = true
-
 # The app is a single-page app: every path (e.g. /lesson/u2-3) is served by
 # index.html and resolved by expo-router in the browser.
 [[redirects]]

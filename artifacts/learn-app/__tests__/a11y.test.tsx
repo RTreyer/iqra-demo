@@ -3,7 +3,7 @@ import { act, fireEvent, screen } from "@testing-library/react-native";
 import React from "react";
 import { StyleSheet, type StyleProp, type ViewStyle } from "react-native";
 
-import HomeScreen from "@/app/index";
+import HomeScreen from "@/app/home";
 import BookScreen from "@/app/book/[bookId]";
 import AlbumScreen from "@/app/album";
 import IntroScreen from "@/app/intro";

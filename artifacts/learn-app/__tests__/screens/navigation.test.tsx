@@ -1,6 +1,6 @@
 import { fireEvent, screen } from "@testing-library/react-native";
 import React from "react";
-import HomeScreen from "@/app/index";
+import HomeScreen from "@/app/home";
 import BookScreen from "@/app/book/[bookId]";
 import UnitScreen from "@/app/unit/[unitId]";
 import { books, getUnit } from "@/content";

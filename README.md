@@ -1,10 +1,11 @@
 # Iqra demo tour
 
-A guided demo of [Iqra](https://github.com/RTreyer/Iqra-learning-app) for the final presentation (Group 2, Low Code Development Platforms, HSG 2026). Visitors try the app on their own phone in two to three minutes: Hudhud's story, then seven task types a first grader does, each cut to one or two rounds, and an end screen with the stars, stickers and the features the tour did not show.
+A guided demo of [Iqra](https://github.com/RTreyer/Iqra-learning-app) for the final presentation (Group 2, Low Code Development Platforms, HSG 2026). Visitors try the app on their own phone in about two minutes: six task types a first grader does, each cut to one to three rounds, and an end screen with the stars, the sticker and what the tour did not show.
 
-- **Start:** the site root redirects to `/tour` (`netlify.toml`). The full app is one tap away at the end of the tour.
-- **No sound needed:** on the first visit the tour switches the menus to English (the app's explanation mode) and the voice off, so Hudhud's words are read as text. A switch in the tour bar turns the voice on.
-- **Code:** `content/tour.ts` (the stops), `app/tour/` (start, stop, end), `components/tour/TourBar.tsx`, `components/LessonView.tsx` (the lesson engine, shared with the app's lesson screen), the story's short version in `app/intro.tsx`.
+- **Start:** the site root is the tour's start page (`app/index.tsx`); the app's own home moved to `app/home.tsx` and is not linked.
+- **No sound needed:** menus in English (the app's explanation mode), voice off, so Hudhud's words are read as text. Only tasks that work without hearing are on the tour. A switch in the tour bar turns the voice on.
+- **Nothing is kept:** every page load starts from scratch (`lib/demoStart.ts`): no stars, no profiles, no settings from an earlier visit.
+- **Code:** `content/tour.ts` (the stops), `app/index.tsx`, `app/tour/` (stop, end), `components/tour/TourBar.tsx`, `components/LessonView.tsx` (the lesson engine, shared with the app's lesson screen).
 - **Based on** Iqra-learning-app at `bf64b53` (3 Dec 2026). The rest of this README describes the app.
 
 ## Deploy on Netlify

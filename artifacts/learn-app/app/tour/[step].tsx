@@ -10,7 +10,7 @@ import { firstParam } from "@/lib/params";
 export default function TourStop() {
   const step = Number(firstParam(useLocalSearchParams<{ step?: string | string[] }>().step));
   const found = Number.isInteger(step) ? tourLessonStop(step) : null;
-  if (!found) return <Redirect href="/tour" />;
+  if (!found) return <Redirect href="/" />;
   // A new stop is a new lesson: start it fresh.
   return <LessonView key={step} lessonId={found.stop.lessonId} tourStep={found.index} />;
 }

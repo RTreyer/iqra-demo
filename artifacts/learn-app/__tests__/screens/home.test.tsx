@@ -2,7 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { act, fireEvent, screen } from "@testing-library/react-native";
 import React from "react";
 
-import HomeScreen, { windowLine } from "@/app/index";
+import HomeScreen, { windowLine } from "@/app/home";
 import { getLesson } from "@/content";
 import { SUBJECT_SPOKEN } from "@/components/world/SubjectLabel";
 import { ProgressProvider } from "@/context/ProgressContext";

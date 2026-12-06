@@ -37,8 +37,6 @@ import * as haptics from "@/lib/haptics";
 import { routes } from "@/lib/routes";
 import { speakThen, stopSpeaking } from "@/lib/speech";
 import { touchTarget, yemen } from "@/theme/tokens";
-import { TourBar } from "@/components/tour/TourBar";
-import { TOUR_STORY, tourHref } from "@/content/tour";
 
 /** Milliseconds now, read in effects and timers (never during render). */
 const clock = () => Date.now();
@@ -222,28 +220,20 @@ function Appear({
 export default function IntroScreen() {
   const param = firstParam(useLocalSearchParams<{ chapter?: string | string[] }>().chapter);
   // A chapter of the story (the two threads, the end), or a unit's station.
-  const chapter =
-    param && (Object.hasOwn(CHAPTERS, param) || stationScenes(param) || param === TOUR_STORY)
-      ? param
-      : null;
+  const chapter = param && (Object.hasOwn(CHAPTERS, param) || stationScenes(param)) ? param : null;
   // A new part is a new story: start it from its first scene.
   return <Story key={chapter ?? "intro"} chapter={chapter} />;
 }
 
 /** The scenes of a part of the story: chapter 1, a chapter, or a station. */
-/** The demo tour's short story (content/tour.ts): Hudhud, Rasha's water, her note he cannot read. */
-const TOUR_SCENES = new Set(["roof", "girl", "drink", "leave", "inscription"]);
-
 function scenesOf(part: string | null): readonly StoryScene[] {
   if (!part) return INTRO_STORY;
-  if (part === TOUR_STORY) return INTRO_STORY.filter((scene) => TOUR_SCENES.has(scene.id));
   if (Object.hasOwn(CHAPTERS, part)) return CHAPTERS[part as ChapterId];
   return stationScenes(part) ?? INTRO_STORY;
 }
 
 /** Where a told part leads: a thread to its book's path, a station to its unit, the end home. */
 function afterPart(part: string, bookId: string | null) {
-  if (part === TOUR_STORY) return tourHref(1);
   if (part === "end") return routes.home();
   if (!Object.hasOwn(CHAPTERS, part)) return routes.unit(part);
   const chosen = books.find((book) => book.id === bookId);
@@ -267,7 +257,6 @@ function Story({ chapter }: { chapter: string | null }) {
   const [toldLine, setToldLine] = useState<string | null>(null);
   const talking = languageLoaded && toldLine !== scene.line;
   const choosing = !chapter && index === LAST;
-  const tour = chapter === TOUR_STORY;
   const choices = books.filter((book) => book.available);
   const [room, setRoom] = useState<{ width: number; height: number } | null>(null);
   const [bubble, setBubble] = useState(BUBBLE_H);
@@ -330,13 +319,12 @@ function Story({ chapter }: { chapter: string | null }) {
 
   return (
     <ScreenBackground style={[styles.screen, { paddingTop: pad.top + 8 }]}>
-      {tour ? <TourBar step={0} /> : null}
       <View style={[styles.header, { flexDirection: language === "en" ? "row" : "row-reverse" }]}>
         <Pressable
           testID="intro-close"
           accessibilityRole="button"
           accessibilityLabel={t("رجوع")}
-          onPress={() => goBackOr(tour ? "/tour" : routes.home())}
+          onPress={() => goBackOr(routes.home())}
           style={styles.headerButton}
         >
           <Icon name="home" size={26} color={yemen.clay} />
@@ -350,8 +338,7 @@ function Story({ chapter }: { chapter: string | null }) {
             />
           ))}
         </View>
-        {choosing || tour ? (
-          // The tour bar above has its own Skip.
+        {choosing ? (
           <View style={styles.headerSpacer} />
         ) : (
           <Pressable

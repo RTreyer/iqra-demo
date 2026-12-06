@@ -50,7 +50,7 @@ export function isLoadError(error: Error): boolean {
   );
 }
 
-const RELOADED_KEY = "@iqra_load_error_reload";
+export const RELOADED_KEY = "@iqra_load_error_reload";
 /** One automatic reload per minute at most, so a file that is really gone cannot loop. */
 const RELOAD_GAP_MS = 60_000;
 

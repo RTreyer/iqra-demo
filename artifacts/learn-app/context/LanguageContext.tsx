@@ -12,7 +12,7 @@ import React, {
 import { translateUi, type UiLanguage } from "@/content/ui-translations";
 import { arabicDigitsIn } from "@/lib/arabicNumbers";
 
-const LANGUAGE_KEY = "iqra_ui_language";
+export const LANGUAGE_KEY = "iqra_ui_language";
 type LanguageContextValue = {
   language: UiLanguage;
   setLanguage: (language: UiLanguage) => void;

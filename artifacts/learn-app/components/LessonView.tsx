@@ -84,8 +84,7 @@ type Props = {
 };
 
 export function LessonView({ lessonId, tourStep }: Props) {
-  const tourStop = tourStep === undefined ? undefined : TOUR[tourStep];
-  const tour = tourStop?.kind === "lesson" ? tourStop : undefined;
+  const tour = tourStep === undefined ? undefined : TOUR[tourStep];
   const { progress, completeLesson, recordRoundResult, getLessonProgress } = useProgress();
   const today = useMemo(() => lessonsToday(progress), [progress]);
   const [sticker, setSticker] = useState<Sticker | null>(null);
@@ -243,9 +242,7 @@ export function LessonView({ lessonId, tourStep }: Props) {
       {tourStep === undefined ? null : <TourBar step={tourStep} />}
       <WorldHeader
         up={
-          tour
-            ? { fallback: "/tour", icon: "home" }
-            : { fallback: routes.unit(unit.id), icon: "map" }
+          tour ? { fallback: "/", icon: "home" } : { fallback: routes.unit(unit.id), icon: "map" }
         }
         picture={lessonPicture(lesson.type, "#FFFFFF", 32)}
         name={lesson.title}

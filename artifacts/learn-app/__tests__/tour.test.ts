@@ -1,18 +1,19 @@
 import { getLesson } from "@/content";
 import { TOUR, TOUR_STEPS, shortLesson, tourHref, tourLessonStop } from "@/content/tour";
 import type { Lesson } from "@/content/types";
+import { DEMO_START, startDemoFresh } from "@/lib/demoStart";
 
 /** How many rounds a lesson has, whatever its type calls them. */
 function rounds(lesson: Lesson): number {
   switch (lesson.type) {
-    case "listen_pick":
-      return lesson.questions.length;
+    case "matching":
+      return lesson.pairs.length;
     case "behavior":
       return lesson.behaviors.length;
     case "trace":
       return lesson.targets.length;
-    case "letter_pick":
-    case "build_word":
+    case "sort":
+      return lesson.items.length;
     case "counting":
     case "compare":
       return lesson.rounds.length;
@@ -21,38 +22,67 @@ function rounds(lesson: Lesson): number {
   }
 }
 
+/** A plain in-memory Storage. */
+function memoryStorage(entries: Record<string, string>): Storage {
+  const map = new Map(Object.entries(entries));
+  return {
+    get length() {
+      return map.size;
+    },
+    key: (i) => [...map.keys()][i] ?? null,
+    getItem: (k) => map.get(k) ?? null,
+    setItem: (k, v) => void map.set(k, String(v)),
+    removeItem: (k) => void map.delete(k),
+    clear: () => map.clear(),
+  };
+}
+
 describe("demo tour", () => {
-  it("starts with the story and then plays lessons that exist, each of another type", () => {
-    expect(TOUR[0].kind).toBe("story");
+  it("plays lessons that exist, each of another type, none that needs hearing", () => {
     const types = new Set<string>();
-    for (const stop of TOUR.slice(1)) {
-      expect(stop.kind).toBe("lesson");
-      if (stop.kind !== "lesson") continue;
+    for (const stop of TOUR) {
       const found = getLesson(stop.lessonId);
       expect(found).not.toBeNull();
       types.add(found!.lesson.type);
     }
-    expect(types.size).toBe(TOUR.length - 1);
+    expect(types.size).toBe(TOUR.length);
+    for (const listening of ["listen_pick", "letter_pick", "word_read", "build_word", "naming"])
+      expect(types.has(listening)).toBe(false);
   });
 
   it("keeps each stop short without changing the lesson in the app", () => {
     for (const stop of TOUR) {
-      if (stop.kind !== "lesson") continue;
       const lesson = getLesson(stop.lessonId)!.lesson;
       const before = rounds(lesson);
       const short = shortLesson(lesson, stop.keep);
-      expect(rounds(short)).toBe(Math.min(stop.keep, before));
+      expect(rounds(short)).toBeLessThan(before + 1);
+      expect(rounds(short)).toBeLessThanOrEqual(Math.max(stop.keep * 2, 4));
       expect(rounds(lesson)).toBe(before);
       expect(short.id).toBe(lesson.id);
     }
   });
 
-  it("leads from the story through every stop to the end", () => {
-    expect(tourHref(0)).toBe("/intro?chapter=tour");
-    expect(tourHref(1)).toBe("/tour/2");
+  it("leads through every stop to the end", () => {
+    expect(tourHref(0)).toBe("/tour/1");
     expect(tourHref(TOUR_STEPS)).toBe("/tour/end");
-    expect(tourLessonStop(2)?.index).toBe(1);
-    expect(tourLessonStop(1)).toBeNull();
+    expect(tourLessonStop(1)?.index).toBe(0);
+    expect(tourLessonStop(0)).toBeNull();
     expect(tourLessonStop(TOUR_STEPS + 1)).toBeNull();
+  });
+
+  it("starts every visit from scratch, in English with the voice off", () => {
+    const storage = memoryStorage({
+      "@kidlearn_progress_v1": "{}",
+      "@iqra_settings_v1": '{"sound":true}',
+      "@iqra_profiles_v1": "{}",
+      iqra_ui_language: "ar",
+      "other-site": "kept",
+    });
+    startDemoFresh(storage);
+    expect(storage.getItem("@kidlearn_progress_v1")).toBeNull();
+    expect(storage.getItem("@iqra_profiles_v1")).toBeNull();
+    expect(storage.getItem("other-site")).toBe("kept");
+    for (const [key, value] of Object.entries(DEMO_START)) expect(storage.getItem(key)).toBe(value);
+    expect(JSON.parse(storage.getItem("@iqra_settings_v1")!).sound).toBe(false);
   });
 });

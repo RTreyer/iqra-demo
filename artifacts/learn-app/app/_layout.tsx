@@ -1,3 +1,5 @@
+// First: the demo starts from scratch on every visit, before anything reads the storage.
+import "@/lib/demoStart";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import React, { useEffect } from "react";

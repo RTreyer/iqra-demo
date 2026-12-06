@@ -5,7 +5,7 @@
 
 import { router } from "expo-router";
 import React from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { ScreenBackground } from "@/components/ScreenBackground";
 import { Hudhud } from "@/components/world/Hudhud";
@@ -26,7 +26,12 @@ const NOT_SHOWN: readonly { icon: IconName; title: string; text: string }[] = [
   {
     icon: "check",
     title: "Works offline",
-    text: "After the first visit the whole app is on the phone. Try flight mode.",
+    text: "After the first visit the whole app is on the phone, no internet needed.",
+  },
+  {
+    icon: "picture",
+    title: "Hudhud’s story",
+    text: "A hoopoe looks for his friend and must learn to read her note. Each lesson moves the story on.",
   },
   {
     icon: "replay",
@@ -96,30 +101,19 @@ export default function TourEnd() {
         </View>
 
         <Pressable
-          testID="tour-explore"
-          accessibilityRole="button"
-          accessibilityLabel="Explore the full app"
-          onPress={() => {
-            haptics.success();
-            router.replace("/");
-          }}
-          style={({ pressed }) => [styles.primary, pressed && styles.pressed]}
-        >
-          <Icon name="home" size={24} color="#FFFFFF" />
-          <Text style={styles.primaryText}>Explore the full app</Text>
-        </Pressable>
-        <Pressable
           testID="tour-again"
           accessibilityRole="button"
           accessibilityLabel="Start the tour again"
           onPress={() => {
             haptics.tap();
-            router.replace("/tour");
+            // A new page load starts from scratch (lib/demoStart.ts): no stars, no stickers.
+            if (Platform.OS === "web" && typeof window !== "undefined") window.location.assign("/");
+            else router.replace("/");
           }}
-          style={({ pressed }) => [styles.secondary, pressed && styles.pressed]}
+          style={({ pressed }) => [styles.primary, pressed && styles.pressed]}
         >
-          <Icon name="replay" size={22} color={yemen.clay} />
-          <Text style={styles.secondaryText}>Start the tour again</Text>
+          <Icon name="replay" size={24} color="#FFFFFF" />
+          <Text style={styles.primaryText}>Start the tour again</Text>
         </Pressable>
       </ScrollView>
     </ScreenBackground>
@@ -178,14 +172,5 @@ const styles = StyleSheet.create({
     ...shadow.card,
   },
   primaryText: { fontSize: 17, fontWeight: "900", color: "#FFFFFF" },
-  secondary: {
-    minHeight: touchTarget,
-    borderRadius: 24,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-  },
-  secondaryText: { fontSize: 15, fontWeight: "800", color: yemen.clay },
   pressed: { opacity: 0.8, transform: [{ scale: 0.98 }] },
 });

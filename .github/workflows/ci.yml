@@ -1,5 +1,8 @@
 name: CI
 
+# The demo runs typecheck, lint and the unit and data tests. The end-to-end suite (e2e/) is the
+# app's and expects the app's home at "/", where the demo shows the tour.
+
 on:
   push:
     branches: [main]
@@ -42,19 +45,3 @@ jobs:
 
       - name: Data tests
         run: pnpm test:data
-
-      - name: Install Playwright browser
-        run: pnpm --filter @workspace/learn-app exec playwright install --with-deps chromium
-
-      - name: E2E tests
-        run: pnpm test:e2e
-
-      - name: Upload Playwright report
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-report
-          path: |
-            artifacts/learn-app/playwright-report
-            artifacts/learn-app/test-results
-          retention-days: 7
