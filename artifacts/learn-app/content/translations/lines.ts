@@ -464,8 +464,9 @@ export const EN_LINES: Record<string, string> = {
   "اِضْغَطْ عَلَامَةَ الصَّحِّ لِلسُّلُوكِ الصَّحِيحِ، وَعَلَامَةَ الْخَطَأِ لِلسُّلُوكِ الْخَطَأِ.":
     "Tap the tick for the right behaviour, and the cross for the wrong behaviour.",
   "اِضْغَطْ عَلَى الزِّرِّ، وَاسْمَعْ قِصَّتِي!": "Press the button and listen to my story!",
+  // In English the matching grid is not mirrored: the first column, tapped first, is on the left.
   "اِضْغَطْ عَلَى شَيْءٍ فِي الْيَمِينِ، ثُمَّ عَلَى مَا يُنَاسِبُهُ فِي الْيَسَارِ.":
-    "Tap something on the right, then the thing that goes with it on the left.",
+    "Tap something on the left, then the thing that goes with it on the right.",
   "اِضْغَطْ عَلَى صُورَةٍ لِتَسْمَعَ اسْمَهَا": "Tap a picture to hear its name",
   "اِضْغَطْ عَلَى كُلِّ جُمْلَةٍ لِتَسْمَعَهَا.": "Tap each sentence to hear it.",
   "اِضْغَطْ عَلَى كُلِّ كَلِمَةٍ لِتَسْمَعَهَا.": "Tap each word to hear it.",

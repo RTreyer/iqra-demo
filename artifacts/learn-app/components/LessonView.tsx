@@ -38,7 +38,8 @@ import { StoryGoal } from "@/components/world/StoryGoal";
 import { GOAL_LINES, finishLine, giftLine } from "@/content/story";
 import { goalKind, storyStep, type StoryStep } from "@/lib/storyProgress";
 import type { GoalKind } from "@/content/types";
-import { TourBar } from "@/components/tour/TourBar";
+import { TOUR_BAR_HEIGHT, TourBar } from "@/components/tour/TourBar";
+import { ReservedHeight } from "@/hooks/useCompact";
 import { TOUR, shortLesson, tourHref } from "@/content/tour";
 
 /**
@@ -235,56 +236,58 @@ export function LessonView({ lessonId, tourStep }: Props) {
   );
 
   return (
-    <ScreenBackground
-      subject={book.subject}
-      style={[styles.screen, { paddingTop: pad.top, paddingBottom: pad.bottom + 16 }]}
-    >
-      {tourStep === undefined ? null : <TourBar step={tourStep} />}
-      <WorldHeader
-        up={
-          tour ? { fallback: "/", icon: "home" } : { fallback: routes.unit(unit.id), icon: "map" }
-        }
-        picture={lessonPicture(lesson.type, "#FFFFFF", 32)}
-        name={lesson.title}
-        detail={lesson.subtitle}
-        color={unit.color}
-        subject={book}
-        end={
-          completed ? undefined : (
-            <HelpButton
-              disabled={!decided || showDemo}
-              onPress={() => setReplay({ lessonId, run: (replay?.run ?? 0) + 1 })}
-            />
-          )
-        }
-      />
-      {completed ? null : (
-        <LessonGuide
-          text={guide.line ?? instruction ?? bubbleSubtitle(lesson.subtitle, lesson.title)}
-          mood={guide.mood}
+    <ReservedHeight.Provider value={tour ? TOUR_BAR_HEIGHT : 0}>
+      <ScreenBackground
+        subject={book.subject}
+        style={[styles.screen, { paddingTop: pad.top, paddingBottom: pad.bottom + 16 }]}
+      >
+        {tourStep === undefined ? null : <TourBar step={tourStep} />}
+        <WorldHeader
+          up={
+            tour ? { fallback: "/", icon: "home" } : { fallback: routes.unit(unit.id), icon: "map" }
+          }
+          picture={lessonPicture(lesson.type, "#FFFFFF", 32)}
+          name={lesson.title}
+          detail={lesson.subtitle}
+          color={unit.color}
+          subject={book}
+          end={
+            completed ? undefined : (
+              <HelpButton
+                disabled={!decided || showDemo}
+                onPress={() => setReplay({ lessonId, run: (replay?.run ?? 0) + 1 })}
+              />
+            )
+          }
         />
-      )}
-      <GuideProvider api={guide.api}>
-        <StorySymbolContext.Provider value={book.subject === "math" ? "sack" : "letter"}>
-          {drawing ? (
-            // Tracing: the pad sizes itself to the screen and a drag draws, so nothing scrolls.
-            <View key={activityKey} style={styles.fixed}>
-              {body}
-            </View>
-          ) : (
-            <ScrollView
-              ref={scroller}
-              key={activityKey}
-              contentContainerStyle={styles.scrollContent}
-              showsVerticalScrollIndicator={false}
-              keyboardShouldPersistTaps="handled"
-            >
-              {body}
-            </ScrollView>
-          )}
-        </StorySymbolContext.Provider>
-      </GuideProvider>
-    </ScreenBackground>
+        {completed ? null : (
+          <LessonGuide
+            text={guide.line ?? instruction ?? bubbleSubtitle(lesson.subtitle, lesson.title)}
+            mood={guide.mood}
+          />
+        )}
+        <GuideProvider api={guide.api}>
+          <StorySymbolContext.Provider value={book.subject === "math" ? "sack" : "letter"}>
+            {drawing ? (
+              // Tracing: the pad sizes itself to the screen and a drag draws, so nothing scrolls.
+              <View key={activityKey} style={styles.fixed}>
+                {body}
+              </View>
+            ) : (
+              <ScrollView
+                ref={scroller}
+                key={activityKey}
+                contentContainerStyle={styles.scrollContent}
+                showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
+              >
+                {body}
+              </ScrollView>
+            )}
+          </StorySymbolContext.Provider>
+        </GuideProvider>
+      </ScreenBackground>
+    </ReservedHeight.Provider>
   );
 }
 

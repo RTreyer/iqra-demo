@@ -38,13 +38,13 @@ export const TOUR: readonly TourStop[] = [
     lessonId: "u1-3",
     keep: 2,
     label: "Right or wrong?",
-    why: "Values from the school book. Try a wrong answer: Hudhud says “try again”, never the answer.",
+    why: "Values from the school book: is this the right thing to do?",
   },
   {
     lessonId: "math-u2-1",
     keep: 2,
     label: "Count",
-    why: "Maths with Eastern Arabic digits (١ ٢ ٣), as in the Yemeni school book.",
+    why: "Digits as in the Yemeni book (١ ٢ ٣). Try a wrong one: Hudhud says “try again”, never the answer.",
   },
   {
     lessonId: "math-u1-9",

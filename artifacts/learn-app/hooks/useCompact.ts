@@ -1,3 +1,4 @@
+import { createContext, useContext } from "react";
 import { useWindowDimensions } from "react-native";
 
 /**
@@ -9,6 +10,13 @@ import { useWindowDimensions } from "react-native";
  */
 export const COMPACT_HEIGHT = 820;
 
+/**
+ * Height a screen gives away above the lesson (the demo tour's bar, components/tour/TourBar),
+ * so the lesson chooses its layout for the room that is really left.
+ */
+export const ReservedHeight = createContext(0);
+
 export function useCompact(): boolean {
-  return useWindowDimensions().height < COMPACT_HEIGHT;
+  const reserved = useContext(ReservedHeight);
+  return useWindowDimensions().height - reserved < COMPACT_HEIGHT;
 }

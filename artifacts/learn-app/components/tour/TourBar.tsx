@@ -43,6 +43,9 @@ export function VoiceSwitch({ light = false }: { light?: boolean }) {
   );
 }
 
+/** About how tall the bar is with its margin: the lesson below lays itself out for the rest. */
+export const TOUR_BAR_HEIGHT = 100;
+
 export function TourBar({ step }: { step: number }) {
   const stop = TOUR[step];
   if (!stop) return null;
