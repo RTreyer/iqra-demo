@@ -64,3 +64,47 @@ export function densify(points: Point[], step: number): Point[] {
   }
   return out;
 }
+
+/**
+ * A hand-like line through `points`: corners rounded (a moving average over `radius` points on
+ * each side, twice, the ends kept) and the points spread evenly every `step`, so the demo hand
+ * moves at an even pace instead of jumping from grid cell to grid cell.
+ */
+export function smoothPath(points: Point[], radius = 3, step = 3): Point[] {
+  if (points.length < 3) return densify(points, step);
+  let line = densify(points, step);
+  for (let pass = 0; pass < 2; pass++) {
+    line = line.map((p, i) => {
+      if (i === 0 || i === line.length - 1) return p;
+      const r = Math.min(radius * 2, i, line.length - 1 - i);
+      let x = 0;
+      let y = 0;
+      for (let k = i - r; k <= i + r; k++) {
+        x += line[k].x;
+        y += line[k].y;
+      }
+      return { x: x / (2 * r + 1), y: y / (2 * r + 1) };
+    });
+  }
+  return resample(line, step);
+}
+
+/** Points every `step` along the line through `points`. */
+function resample(points: Point[], step: number): Point[] {
+  const out = [points[0]];
+  let carried = 0;
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1];
+    const b = points[i];
+    const length = Math.hypot(b.x - a.x, b.y - a.y);
+    let at = step - carried;
+    while (at <= length) {
+      out.push({ x: a.x + ((b.x - a.x) * at) / length, y: a.y + ((b.y - a.y) * at) / length });
+      at += step;
+    }
+    carried = length - (at - step);
+  }
+  const last = points[points.length - 1];
+  if (out[out.length - 1] !== last) out.push(last);
+  return out;
+}

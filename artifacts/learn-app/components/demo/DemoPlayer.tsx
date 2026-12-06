@@ -20,7 +20,8 @@ const AFTER_TAP_MS = 350;
 const MOVE_MS = 800;
 const PRESS_MS = 140;
 const TRACE_MS = 2400;
-const TRACE_FRAMES = 40;
+/** Hand positions per tracing: enough for an even movement (about 35 per second). */
+const TRACE_FRAMES = 84;
 const FIND_TIMEOUT_MS = 2000;
 const POLL_MS = 150;
 const SILENT_MAX_MS = 8000;

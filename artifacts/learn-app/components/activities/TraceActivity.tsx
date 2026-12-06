@@ -24,7 +24,7 @@ import { useLatest } from "./shared/useLatest";
 import { ADVANCE_MS, PROMPT_DELAY_MS } from "./shared/useQuiz";
 import { withAttemptReset } from "./shared/withAttemptReset";
 import { CONTROLS_FALLBACK, PAD_FALLBACK, PAD_GAP, PAD_MAX, trace, webPad } from "./trace/styles";
-import { densify, guidePath } from "./trace/guidePath";
+import { densify, guidePath, smoothPath } from "./trace/guidePath";
 import { addPoint, scaleStroke, startStroke, type DrawnStroke } from "./trace/path";
 import { decodeMask, validateOnGuide, validateTracing } from "./trace/validate";
 import { TRACE_GRID, traceGuides } from "@/content/generated/traceGuides";
@@ -129,14 +129,17 @@ function Trace({ lesson, color, onComplete }: ActivityProps<"trace">) {
     () => ({
       testID: "trace-pad",
       measure: () => measureNode(padNode.current),
+      // Rounded and evenly spaced (smoothPath), so the hand writes like a hand, not in steps.
       tracePath: (relative) =>
         relative
-          ? densify(
-              relative.map((p) => ({ x: p.x * padSize, y: p.y * padSize })),
-              DEMO_STEP,
+          ? smoothPath(
+              densify(
+                relative.map((p) => ({ x: p.x * padSize, y: p.y * padSize })),
+                DEMO_STEP,
+              ),
             )
           : shape
-            ? guidePath(decodeMask(shape.mask, TRACE_GRID), padSize)
+            ? smoothPath(guidePath(decodeMask(shape.mask, TRACE_GRID), padSize))
             : null,
       draw: (points, final) => {
         if (points.length === 0) return;
