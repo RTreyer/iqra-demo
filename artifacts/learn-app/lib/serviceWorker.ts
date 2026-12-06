@@ -64,7 +64,10 @@ const RELOAD_GAP_MS = 60_000;
  * Whether the app may reload by itself after a load error, and if so notes that it did.
  * `store` is sessionStorage on the web; without it the app never reloads by itself.
  */
-export function claimAutoReload(store: Pick<Storage, "getItem" | "setItem"> | null, now = Date.now()) {
+export function claimAutoReload(
+  store: Pick<Storage, "getItem" | "setItem"> | null,
+  now = Date.now(),
+) {
   if (!store) return false;
   try {
     const last = Number(store.getItem(RELOADED_KEY));
