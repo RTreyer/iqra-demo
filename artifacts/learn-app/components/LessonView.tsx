@@ -218,6 +218,8 @@ export function LessonView({ lessonId, tourStep }: Props) {
         <DemoPlayer
           key={`${lessonId}-${replay?.run ?? 0}`}
           id={demoIdFor(lesson)}
+          // On the tour the example shows the very letter the visitor traces next.
+          lesson={tour?.example && lesson.type === "trace" ? lesson : undefined}
           color={unit.color}
           preface={replaying ? instruction : undefined}
           onDone={finishDemo}

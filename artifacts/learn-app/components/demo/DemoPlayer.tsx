@@ -1,10 +1,11 @@
-import React, { useEffect, useRef, useState, type ComponentRef } from "react";
+import React, { useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { Animated, Pressable, StyleSheet, View } from "react-native";
 
 import { ActivityHost } from "@/components/ActivityHost";
 import { UiText } from "@/components/UiText";
 import { useLanguage } from "@/context/LanguageContext";
 import { DEMO_END, DEMO_START, demoFor, type DemoId, type DemoStep } from "@/content/demos";
+import type { Lesson } from "@/content/types";
 import { isSpeaking, speakThen, stopSpeaking } from "@/lib/speech";
 import { colors, radius, touchTarget, yemen } from "@/theme/tokens";
 import { useLatest } from "@/components/activities/shared/useLatest";
@@ -37,6 +38,11 @@ type Props = {
   /** Spoken before the demo starts, e.g. the instruction when the child asks again. */
   preface?: string;
   onDone: () => void;
+  /**
+   * Plays the example on this lesson instead of the demo's own (the demo tour shows the very
+   * letter the visitor traces next). The hand then follows the letter's guide.
+   */
+  lesson?: Lesson;
 };
 
 /**
@@ -44,9 +50,15 @@ type Props = {
  * content, driven by a hand that taps and traces while the voice explains. Touches are
  * blocked until it ends; Skip ends it at once. Nothing is scored.
  */
-export function DemoPlayer({ id, color, preface, onDone }: Props) {
+export function DemoPlayer({ id, color, preface, onDone, lesson }: Props) {
   const { t } = useLanguage();
-  const demo = demoFor(id);
+  const demo = useMemo(() => {
+    const own = demoFor(id);
+    if (!lesson) return own;
+    // A drawn path belongs to the demo's own letter: on another lesson the hand follows its guide.
+    const steps = own.steps.map((step) => ("trace" in step ? { trace: step.trace } : step));
+    return { lesson, steps };
+  }, [id, lesson]);
   const [registry] = useState(createRegistry);
   const [mounted, setMounted] = useState(false);
   const [handShown, setHandShown] = useState(false);

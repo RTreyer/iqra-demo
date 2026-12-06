@@ -57,10 +57,10 @@ export const TOUR: readonly TourStop[] = [
   },
   {
     kind: "lesson",
-    lessonId: "u2-4",
+    lessonId: "u2-24",
     keep: 1,
     label: "Trace the letter",
-    why: "A hand shows how on another letter. Then trace م with your finger: the app checks the shape.",
+    why: "A hand shows how to write د: from the top down, then to the left. Then trace it yourself.",
     example: true,
   },
   {
