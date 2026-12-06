@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "أَقْرَأُ وَأَتَعَلَّمُ",
+    "slug": "learn-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "learn-app",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.iqra.yemenlearn",
+      "versionCode": 1
+    },
+    "web": {
+      "favicon": "./assets/images/icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFBF0"
+        }
+      ]
+    ],
+    "experiments": {
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "d7c231c8-0185-4618-ac32-75b0a79261dc"
+      }
+    },
+    "owner": "cj8181"
+  }
+}

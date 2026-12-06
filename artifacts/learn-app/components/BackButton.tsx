@@ -1,0 +1,71 @@
+/** BackButton: prominent back button with an inline SVG chevron. */
+
+import { router, type Href } from "expo-router";
+import React from "react";
+import { Pressable, StyleSheet } from "react-native";
+import Svg, { Path } from "react-native-svg";
+import { useLanguage } from "@/context/LanguageContext";
+import * as haptics from "@/lib/haptics";
+import { shadow, touchTarget } from "@/theme/tokens";
+
+/** Goes back when there is history; otherwise (web deep link or refresh) replaces with the fallback. */
+export function goBackOr(fallback: Href) {
+  if (router.canGoBack()) router.back();
+  else router.replace(fallback);
+}
+
+type Props = {
+  /** Where to go when there is no history to go back to. */
+  fallback: Href;
+  onPress?: () => void;
+};
+
+export function BackButton({ fallback, onPress }: Props) {
+  const { t, language } = useLanguage();
+  const handlePress = () => {
+    haptics.tap();
+    if (onPress) {
+      onPress();
+    } else {
+      goBackOr(fallback);
+    }
+  };
+
+  return (
+    <Pressable
+      style={({ pressed }) => [styles.btn, pressed && styles.pressed]}
+      onPress={handlePress}
+      hitSlop={8}
+      accessibilityLabel={t("رجوع")}
+      accessibilityRole="button"
+    >
+      <Svg width={24} height={24} viewBox="0 0 24 24" fill="none">
+        <Path
+          d={language === "ar" ? "M9 18l6-6-6-6" : "M15 18l-6-6 6-6"}
+          stroke="#1E293B"
+          strokeWidth={2.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </Svg>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  btn: {
+    width: touchTarget,
+    height: touchTarget,
+    borderRadius: touchTarget / 2,
+    backgroundColor: "rgba(255,255,255,0.92)",
+    alignItems: "center",
+    justifyContent: "center",
+    ...shadow.card,
+    borderWidth: 1,
+    borderColor: "rgba(0,0,0,0.06)",
+  },
+  pressed: {
+    opacity: 0.75,
+    transform: [{ scale: 0.93 }],
+  },
+});
