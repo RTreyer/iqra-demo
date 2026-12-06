@@ -72,10 +72,10 @@ export const TOUR: readonly TourStop[] = [
   },
   {
     kind: "lesson",
-    lessonId: "math-u1-1",
+    lessonId: "math-u1-12",
     keep: 2,
-    label: "Same size",
-    why: "Look and compare: which one is the same size as the picture on top?",
+    label: "What comes next?",
+    why: "Before numbers, the book trains patterns: look at the row and pick what comes next.",
   },
   {
     kind: "lesson",
