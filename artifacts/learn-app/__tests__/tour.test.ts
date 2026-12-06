@@ -16,6 +16,7 @@ function rounds(lesson: Lesson): number {
       return lesson.items.length;
     case "counting":
     case "compare":
+    case "picture_choice":
       return lesson.rounds.length;
     default:
       return -1;
@@ -46,7 +47,14 @@ describe("demo tour", () => {
       types.add(found!.lesson.type);
     }
     expect(types.size).toBe(TOUR.length);
-    for (const listening of ["listen_pick", "letter_pick", "word_read", "build_word", "naming"])
+    for (const listening of [
+      "listen_pick",
+      "letter_pick",
+      "word_read",
+      "build_word",
+      "naming",
+      "behavior",
+    ])
       expect(types.has(listening)).toBe(false);
   });
 

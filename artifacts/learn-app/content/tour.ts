@@ -1,7 +1,7 @@
 /**
  * The guided demo tour (app/index.tsx, app/tour): one short lesson per task type, for students
  * and teachers who try Iqra on their own phone in about two minutes, with the voice off. Only
- * tasks that work without hearing are on it (no "listen and choose"). The texts are English,
+ * tasks that work without hearing are on it: no "listen and choose", no sentence to judge. The texts are English,
  * for visitors who do not read Arabic; the lessons themselves stay as in the app.
  */
 
@@ -35,16 +35,16 @@ export const TOUR: readonly TourStop[] = [
     example: true,
   },
   {
-    lessonId: "u1-3",
-    keep: 2,
-    label: "Right or wrong?",
-    why: "Values from the school book: is this the right thing to do?",
-  },
-  {
     lessonId: "math-u2-1",
     keep: 2,
     label: "Count",
     why: "Digits as in the Yemeni book (١ ٢ ٣). Try a wrong one: Hudhud says “try again”, never the answer.",
+  },
+  {
+    lessonId: "math-u1-1",
+    keep: 2,
+    label: "Same size",
+    why: "Look and compare: which one is the same size as the picture on top?",
   },
   {
     lessonId: "math-u1-9",
