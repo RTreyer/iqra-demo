@@ -16,6 +16,12 @@ export function registerServiceWorker() {
     }, REGISTER_DELAY_MS);
   if (document.readyState === "complete") register();
   else window.addEventListener("load", register, { once: true });
+  // The demo: a phone that kept an older version shows the new one as soon as it has arrived,
+  // if the visitor is on the tour's start page (a reload elsewhere would restart the tour).
+  const hadVersion = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener?.("controllerchange", () => {
+    if (hadVersion && window.location.pathname === "/") window.location.reload();
+  });
 }
 
 const REGISTER_DELAY_MS = 5000;
