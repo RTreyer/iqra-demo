@@ -350,7 +350,8 @@ function Story({ chapter }: { chapter: string | null }) {
             />
           ))}
         </View>
-        {choosing ? (
+        {choosing || tour ? (
+          // The tour bar above has its own Skip.
           <View style={styles.headerSpacer} />
         ) : (
           <Pressable

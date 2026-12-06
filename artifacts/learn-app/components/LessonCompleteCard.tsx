@@ -130,7 +130,8 @@ export function LessonCompleteCard({
   const { language, t, digits } = useLanguage();
   const row = language === "en" ? "row" : "row-reverse";
   // On a short screen the way on comes right under the stars, where the child looks (UX-02).
-  const compact = useCompact();
+  // On the demo tour the way on always sits right under the stars: the tour bar takes room.
+  const compact = useCompact() || !!onward;
   const buttons = (
     <>
       <View style={[styles.buttons, { flexDirection: row }]}>

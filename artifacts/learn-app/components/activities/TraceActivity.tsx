@@ -430,7 +430,7 @@ function Trace({ lesson, color, onComplete }: ActivityProps<"trace">) {
               accessibilityLiveRegion="polite"
             >
               <Text testID="trace-error" style={trace.errorText}>
-                {error}
+                {line(error)}
               </Text>
             </Animated.View>
           </View>
