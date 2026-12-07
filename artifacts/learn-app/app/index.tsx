@@ -65,7 +65,7 @@ export default function TourStart() {
           <Text style={styles.startText}>Start the tour</Text>
         </Pressable>
 
-        <Text style={styles.footer}>Group 2 · Low Code Development Platforms · HSG 2026</Text>
+        <Text style={styles.footer}>Group 1 · Low Code Development Platforms · HSG 2026</Text>
       </ScrollView>
       <View pointerEvents="none" style={styles.skyline}>
         <Skyline />

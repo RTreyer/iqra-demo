@@ -1,6 +1,6 @@
 # Iqra demo tour
 
-A guided demo of [Iqra](https://github.com/RTreyer/Iqra-learning-app) for the final presentation (Group 2, Low Code Development Platforms, HSG 2026). Visitors try the app on their own phone in about two minutes: six task types a first grader does, each cut to one to three rounds, and an end screen with the stars, the sticker and what the tour did not show.
+A guided demo of [Iqra](https://github.com/RTreyer/Iqra-learning-app) for the final presentation (Group 1, Low Code Development Platforms, HSG 2026). Visitors try the app on their own phone in about two minutes: six task types a first grader does, each cut to one to three rounds, and an end screen with the stars, the sticker and what the tour did not show.
 
 - **Start:** the site root is the tour's start page (`app/index.tsx`); the app's own home moved to `app/home.tsx` and is not linked.
 - **No sound needed:** menus in English (the app's explanation mode), voice off, so Hudhud's words are read as text. Only tasks that work without hearing are on the tour. A switch in the tour bar turns the voice on.
